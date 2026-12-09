@@ -27,7 +27,7 @@ var config = {
         use: ["source-map-loader"],
       },
       {
-        test: /\.jsx?$/,
+        test: /\.m?jsx?$/,
         use: [
           {
             loader: 'babel-loader',

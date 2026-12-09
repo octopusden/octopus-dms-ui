@@ -152,6 +152,15 @@ tasks.withType<ProcessResources> {
     dependsOn(npmBuild)
 }
 
+val npmTest = tasks.register<NpmTask>("npmTest") {
+    dependsOn("npmInstall")
+    npmCommand.set(listOf("test"))
+}
+
+tasks.check {
+    dependsOn(npmTest)
+}
+
 tasks.getByName<Delete>("clean") {
     this.delete.add("$projectDir/node_modules")
 }
