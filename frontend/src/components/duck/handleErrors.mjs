@@ -17,7 +17,7 @@ const handleErrors = (operation) => (response) => {
         .then((body) => {
             const message = serverMessage(body)
             const status = [response.status, response.statusText].filter(Boolean).join(':')
-            throw Error(`"${operation}" failed with error code ${status}${message ? `: ${message}` : ''}`)
+            throw new Error(`"${operation}" failed with error code ${status}${message ? `: ${message}` : ''}`)
         })
 }
 
