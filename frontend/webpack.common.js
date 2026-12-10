@@ -27,7 +27,9 @@ var config = {
         use: ["source-map-loader"],
       },
       {
-        test: /\.jsx?$/,
+        test: /\.m?jsx?$/,
+        // Babel 6 emits CommonJS; webpack 4 would otherwise parse .mjs as strict ESM, where `exports` is undefined.
+        type: 'javascript/auto',
         use: [
           {
             loader: 'babel-loader',

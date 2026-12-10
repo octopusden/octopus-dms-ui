@@ -1,15 +1,8 @@
 import actions from './actions'
 import {checkQuery} from '../common.js'
+import handleErrors from './handleErrors.mjs'
 
 const fetchWithCreds = (url, options = {}) => fetch(url, {credentials: 'include', ...options})
-
-const handleErrors = (operation) => (response) => {
-    if (!response.ok) {
-        console.error(response)
-        throw Error(`"${operation}" failed with error code ${response.status}:${response.statusText}`)
-    }
-    return response
-}
 
 const getBuildInfo = () => (dispatch) => {
     dispatch(actions.requestBuildInfo())

@@ -6,7 +6,8 @@
   "scripts": {
     "start": "npx webpack-dev-server --open --config webpack.dev.js",
     "build": "npx webpack --config webpack.prod.js",
-    "dev": "npx webpack --watch --config webpack.prod.js"
+    "dev": "npx webpack --watch --config webpack.prod.js",
+    "test": "node --test src/components/duck/handleErrors.test.mjs"
   },
   "devDependencies": {
     "babel-core": "^6.26.3",
