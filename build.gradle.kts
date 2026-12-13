@@ -45,6 +45,10 @@ octopusQuality {
     kotlin {
         failOnViolation.set(true)
     }
+    familyVersions {
+        align.set(true)
+        failOnViolation.set(true)
+    }
 }
 
 group = "org.octopusden.octopus.dms"
